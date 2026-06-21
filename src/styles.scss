@@ -1,1 +1,67 @@
-/* You can add global styles to this file, and also import other style files */
+@use '@angular/material' as mat;
+
+html,
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Roboto, "Helvetica Neue", sans-serif;
+  background: #f8fafc;
+  color: #1b2b2b;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+a {
+  cursor: pointer;
+}
+
+button {
+  font-family: inherit;
+}
+
+:root {
+  --tucapp-green: #4caf50;
+  --tucapp-dark: #1b2b2b;
+  --tucapp-orange: #ff9800;
+  --tucapp-red: #ff5722;
+  --tucapp-bg: #f8fafc;
+  --tucapp-muted: #64748b;
+  --tucapp-border: #e5e7eb;
+}
+
+img {
+  max-width: 100%;
+}
+
+.page-container {
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 56px 24px;
+}
+
+.mat-mdc-raised-button.mat-primary {
+  --mdc-protected-button-container-color: #4caf50;
+  --mdc-protected-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-unelevated-button.mat-primary {
+  --mdc-filled-button-container-color: #4caf50;
+  --mdc-filled-button-label-text-color: #ffffff;
+}
+
+.mat-mdc-button.mat-primary {
+  --mdc-text-button-label-text-color: #4caf50;
+}
+
+.mat-mdc-outlined-button {
+  border-radius: 999px !important;
+}
+
+.mat-mdc-raised-button,
+.mat-mdc-button,
+.mat-mdc-outlined-button {
+  border-radius: 999px !important;
+  font-weight: 700 !important;
+}

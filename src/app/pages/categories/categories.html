@@ -1,0 +1,19 @@
+<section class="categories-hero">
+  <div>
+    <span>Categorías</span>
+    <h1>Explora Santa Cruz según tus intereses</h1>
+    <p>Encuentra eventos, lugares y experiencias por tipo de plan.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="grid">
+    @for (category of categories; track category.name) {
+      <a class="category-card" [routerLink]="category.route">
+        <mat-icon>{{ category.icon }}</mat-icon>
+        <h3>{{ category.name }}</h3>
+        <p>{{ category.description }}</p>
+      </a>
+    }
+  </div>
+</section>

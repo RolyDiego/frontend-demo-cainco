@@ -1,0 +1,124 @@
+<section
+  class="detail-hero"
+  [style.background-image]="'url(' + place.image + ')'">
+
+  <div class="detail-overlay"></div>
+
+  <div class="detail-hero-content">
+
+    <a routerLink="/lugares" class="back-link">
+      ← Volver a lugares
+    </a>
+
+    <span class="badge">
+      {{ place.category }}
+    </span>
+
+    <h1>{{ place.title }}</h1>
+
+    <p>{{ place.address }}</p>
+
+  </div>
+
+</section>
+
+<section class="detail-section">
+
+  <main class="detail-main">
+
+    <h2>Sobre este lugar</h2>
+
+    <p class="description">
+      {{ place.description }}
+    </p>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <mat-icon>star</mat-icon>
+
+        <div>
+          <strong>Valoración</strong>
+          <span>{{ place.rating }}/5</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>schedule</mat-icon>
+
+        <div>
+          <strong>Horario</strong>
+          <span>{{ place.schedule }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>place</mat-icon>
+
+        <div>
+          <strong>Dirección</strong>
+          <span>{{ place.address }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>payments</mat-icon>
+
+        <div>
+          <strong>Precio</strong>
+          <span>{{ place.price }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <h2>Ubicación</h2>
+
+    <div class="map-box">
+      <span class="pin">📍</span>
+    </div>
+
+    <!-- REVIEWS -->
+
+    <app-review-list
+      [reviews]="reviews">
+    </app-review-list>
+
+  </main>
+
+  <aside class="detail-sidebar">
+
+    <div class="summary-card">
+
+      <h3>Información rápida</h3>
+
+      <app-rating-stars
+        [rating]="place.rating"
+        [reviewsCount]="place.reviewsCount">
+      </app-rating-stars>
+
+      <div class="summary-row">
+        <mat-icon>schedule</mat-icon>
+        <span>{{ place.schedule }}</span>
+      </div>
+
+      <div class="summary-row">
+        <mat-icon>call</mat-icon>
+        <span>{{ place.phone }}</span>
+      </div>
+
+      <app-favorite-button></app-favorite-button>
+
+      <button mat-stroked-button>
+        Cómo llegar
+      </button>
+
+      <button mat-stroked-button>
+        Compartir lugar
+      </button>
+
+    </div>
+
+  </aside>
+
+</section>

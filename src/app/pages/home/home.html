@@ -1,0 +1,149 @@
+<section class="hero">
+
+  <div class="hero-overlay"></div>
+
+  <div class="hero-content">
+
+    <h1>
+      ¿Qué puedes hacer
+      <span>hoy</span>
+      en Santa Cruz?
+    </h1>
+
+    <p>
+      Descubre eventos, lugares, gastronomía y experiencias cerca de ti.
+    </p>
+
+    <div class="search-box">
+
+      <input
+        type="text"
+        placeholder="Buscar eventos, lugares, restaurantes y más..." />
+
+      <button>
+        <mat-icon>search</mat-icon>
+      </button>
+
+    </div>
+
+    <div class="category-list">
+
+      @for (category of categories; track category.name) {
+
+        <a
+          class="category-chip"
+          [routerLink]="category.route">
+
+          <mat-icon>{{ category.icon }}</mat-icon>
+
+          <span>{{ category.name }}</span>
+
+        </a>
+
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="section-header">
+
+    <div>
+      <h2>Eventos destacados</h2>
+      <p>Planes recomendados para vivir Santa Cruz.</p>
+    </div>
+
+    <a routerLink="/eventos">Ver todos</a>
+
+  </div>
+
+  <div class="grid">
+
+    @for (item of featuredEvents; track item.id) {
+
+      <app-experience-card
+        [id]="item.id"
+        [title]="item.title"
+        [subtitle]="item.subtitle"
+        [image]="item.image"
+        [category]="item.category"
+        [date]="item.date"
+        [location]="item.location"
+        routeBase="/eventos">
+      </app-experience-card>
+
+    }
+
+  </div>
+
+</section>
+
+<section class="section white-section">
+
+  <div class="section-header">
+
+    <div>
+      <h2>Lugares para descubrir</h2>
+      <p>Espacios, cultura y gastronomía cerca de ti.</p>
+    </div>
+
+    <a routerLink="/lugares">Ver todos</a>
+
+  </div>
+
+  <div class="grid">
+
+    @for (item of places; track item.id) {
+
+      <app-experience-card
+        [id]="item.id"
+        [title]="item.title"
+        [subtitle]="item.subtitle"
+        [image]="item.image"
+        [category]="item.category"
+        [date]="item.date"
+        [location]="item.location"
+        routeBase="/lugares">
+      </app-experience-card>
+
+    }
+
+  </div>
+
+</section>
+
+<section class="map-preview">
+
+  <div class="map-content">
+
+    <h2>Explora Santa Cruz en el mapa</h2>
+
+    <p>
+      Encuentra eventos, lugares y experiencias según tu ubicación.
+    </p>
+
+    <button
+      mat-raised-button
+      color="primary"
+      routerLink="/mapa">
+
+      Ver mapa
+
+    </button>
+
+  </div>
+
+  <div class="fake-map">
+
+    <span class="pin pin-1">📍</span>
+    <span class="pin pin-2">📍</span>
+    <span class="pin pin-3">📍</span>
+    <span class="pin pin-4">📍</span>
+
+  </div>
+
+</section>

@@ -1,0 +1,74 @@
+<section class="map-page">
+
+  <aside class="sidebar">
+
+    <span class="eyebrow">Mapa</span>
+
+    <h1>Explora cerca de ti</h1>
+
+    <p>
+      Encuentra eventos, lugares y experiencias en Santa Cruz.
+    </p>
+
+    <div class="search-box">
+      <input placeholder="Buscar en el mapa..." />
+      <mat-icon>search</mat-icon>
+    </div>
+
+    <div class="place-list">
+
+      @for (place of places; track place.id) {
+
+        <button
+          class="place-item"
+          [class.active]="selected.id === place.id"
+          (click)="selectPlace(place)">
+
+          <mat-icon>place</mat-icon>
+
+          <div>
+            <strong>{{ place.title }}</strong>
+            <small>{{ place.category }} • {{ place.location }}</small>
+          </div>
+
+        </button>
+
+      }
+
+    </div>
+
+  </aside>
+
+  <main class="map-area">
+
+    <div class="fake-map-large">
+
+      <span class="pin p1">📍</span>
+      <span class="pin p2">📍</span>
+      <span class="pin p3">📍</span>
+      <span class="pin p4">📍</span>
+
+    </div>
+
+    <div class="selected-card">
+
+      <h3>{{ selected.title }}</h3>
+
+      <p>
+        {{ selected.category }} • {{ selected.location }}
+      </p>
+
+      <button
+        mat-raised-button
+        color="primary"
+        [routerLink]="[selected.routeBase, selected.id]">
+
+        Ver detalle
+
+      </button>
+
+    </div>
+
+  </main>
+
+</section>

@@ -1,0 +1,73 @@
+<section class="route-page">
+
+  <div class="route-header">
+    <span>Rutas inteligentes</span>
+    <h1>Arma tu plan ideal en Santa Cruz</h1>
+    <p>Define tu tiempo, presupuesto y transporte. Tucapp te sugiere una ruta.</p>
+  </div>
+
+  <div class="route-layout">
+
+    <aside class="route-form">
+
+      <h2>Configura tu ruta</h2>
+
+      <label>Horas disponibles</label>
+      <input type="number" [(ngModel)]="hours" min="1" max="12" />
+
+      <label>Presupuesto aproximado Bs.</label>
+      <input type="number" [(ngModel)]="budget" min="0" />
+
+      <label>Transporte</label>
+      <select [(ngModel)]="transport">
+        <option value="auto">Auto</option>
+        <option value="taxi">Taxi</option>
+        <option value="caminando">Caminando</option>
+        <option value="bici">Bicicleta</option>
+      </select>
+
+      <button mat-raised-button color="primary" (click)="generateRoute()">
+        Generar ruta
+      </button>
+
+    </aside>
+
+    <main class="route-result">
+
+      <div class="fake-map">
+        <span class="pin p1">1</span>
+        <span class="pin p2">2</span>
+        <span class="pin p3">3</span>
+      </div>
+
+      <div class="stops">
+
+        <h2>Ruta sugerida</h2>
+
+        @for (stop of generatedRoute; track stop.order) {
+          <div class="stop-card">
+
+            <div class="number">
+              {{ stop.order }}
+            </div>
+
+            <div>
+              <h3>{{ stop.title }}</h3>
+              <p>{{ stop.category }} • {{ stop.location }}</p>
+
+              <div class="meta">
+                <mat-icon>schedule</mat-icon>
+                {{ stop.time }}
+              </div>
+            </div>
+
+          </div>
+        }
+
+      </div>
+
+    </main>
+
+  </div>
+
+</section>

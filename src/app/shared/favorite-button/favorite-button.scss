@@ -1,0 +1,15 @@
+.favorite-button {
+  width: 100%;
+  height: 46px;
+  border-radius: 999px;
+}
+
+.favorite-button mat-icon {
+  color: #ff5722;
+}
+
+.favorite-button.active {
+  background: #fff1f2;
+  border-color: #ff5722;
+  color: #ff5722;
+}

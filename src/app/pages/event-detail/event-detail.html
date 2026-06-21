@@ -1,0 +1,110 @@
+<section
+  class="detail-hero"
+  [style.background-image]="'url(' + event.image + ')'">
+
+  <div class="detail-overlay"></div>
+
+  <div class="detail-hero-content">
+
+    <a routerLink="/eventos" class="back-link">
+      ← Volver a eventos
+    </a>
+
+    <span class="badge">
+      {{ event.category }}
+    </span>
+
+    <h1>{{ event.title }}</h1>
+
+    <p>
+      {{ event.location }}
+    </p>
+
+  </div>
+
+</section>
+
+<section class="detail-section">
+
+  <main class="detail-main">
+
+    <h2>Sobre este evento</h2>
+
+    <p class="description">
+      {{ event.description }}
+    </p>
+
+    <div class="info-grid">
+
+      <div class="info-card">
+        <mat-icon>event</mat-icon>
+        <div>
+          <strong>Fecha</strong>
+          <span>{{ event.date }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>schedule</mat-icon>
+        <div>
+          <strong>Horario</strong>
+          <span>{{ event.time }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>place</mat-icon>
+        <div>
+          <strong>Ubicación</strong>
+          <span>{{ event.location }}</span>
+        </div>
+      </div>
+
+      <div class="info-card">
+        <mat-icon>payments</mat-icon>
+        <div>
+          <strong>Precio</strong>
+          <span>{{ event.price }}</span>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="map-box">
+      <span class="pin">📍</span>
+    </div>
+
+  </main>
+
+  <aside class="detail-sidebar">
+
+    <div class="summary-card">
+
+      <h3>Información rápida</h3>
+
+      <div class="summary-row">
+        <mat-icon>person</mat-icon>
+        <span>{{ event.organizer }}</span>
+      </div>
+
+      <div class="summary-row">
+        <mat-icon>place</mat-icon>
+        <span>{{ event.location }}</span>
+      </div>
+
+      <div class="summary-row">
+        <mat-icon>payments</mat-icon>
+        <span>{{ event.price }}</span>
+      </div>
+
+      <app-favorite-button></app-favorite-button>
+
+      <button mat-stroked-button>
+        Compartir evento
+      </button>
+
+    </div>
+
+  </aside>
+
+</section>

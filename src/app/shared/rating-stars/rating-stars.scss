@@ -1,0 +1,31 @@
+.rating {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.stars {
+  display: flex;
+  gap: 2px;
+}
+
+mat-icon {
+  color: #d1d5db;
+  font-size: 21px;
+  width: 21px;
+  height: 21px;
+}
+
+mat-icon.filled {
+  color: #ff9800;
+}
+
+span {
+  font-weight: 800;
+  color: #1b2b2b;
+}
+
+small {
+  color: #64748b;
+}

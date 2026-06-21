@@ -1,0 +1,99 @@
+<section class="events-hero">
+
+  <div class="events-hero-content">
+
+    <span class="eyebrow">Eventos</span>
+
+    <h1>
+      Encuentra planes para vivir
+      Santa Cruz hoy
+    </h1>
+
+    <p>
+      Música, cultura, gastronomía, deporte y actividades para todos.
+    </p>
+
+    <div class="search-box">
+      <input placeholder="Buscar eventos por nombre, zona o categoría..." />
+      <button>
+        <mat-icon>search</mat-icon>
+      </button>
+    </div>
+
+    <div class="chips">
+
+      @for (category of categories; track category.name) {
+        <a [routerLink]="category.route">
+          {{ category.name }}
+        </a>
+      }
+
+    </div>
+
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="section-header">
+    <div>
+      <h2>Eventos destacados</h2>
+      <p>Los planes más recomendados por Tucapp.</p>
+    </div>
+
+    <button mat-button color="primary">
+      Esta semana
+    </button>
+  </div>
+
+  <div class="grid">
+
+    @for (event of featuredEvents; track event.id) {
+      <app-experience-card
+        [id]="event.id"
+        [title]="event.title"
+        [subtitle]="event.subtitle"
+        [image]="event.image"
+        [category]="event.category"
+        [date]="event.date"
+        [location]="event.location"
+        routeBase="/eventos">
+      </app-experience-card>
+    }
+
+  </div>
+
+</section>
+
+<section class="section white-section">
+
+  <div class="section-header">
+    <div>
+      <h2>Todos los eventos</h2>
+      <p>Explora actividades para cada momento del día.</p>
+    </div>
+
+    <a routerLink="/mapa">
+      Ver en mapa
+    </a>
+  </div>
+
+  <div class="grid">
+
+    @for (event of allEvents; track event.id) {
+      <app-experience-card
+        [id]="event.id"
+        [title]="event.title"
+        [subtitle]="event.subtitle"
+        [image]="event.image"
+        [category]="event.category"
+        [date]="event.date"
+        [location]="event.location"
+        routeBase="/eventos">
+      </app-experience-card>
+    }
+
+  </div>
+
+</section>

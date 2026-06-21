@@ -1,0 +1,60 @@
+<section class="reviews">
+
+  <div class="reviews-header">
+    <h2>Reseñas</h2>
+    <p>Opiniones de personas que visitaron este lugar.</p>
+  </div>
+
+  @if (reviews.length === 0) {
+
+    <div class="empty">
+      <mat-icon>rate_review</mat-icon>
+      <h3>Aún no hay reseñas</h3>
+      <p>Sé el primero en compartir tu experiencia.</p>
+    </div>
+
+  } @else {
+
+    <div class="review-list">
+
+      @for (review of reviews; track review.id) {
+
+        <article class="review-card">
+
+          <div class="avatar">
+            @if (review.avatar) {
+              <img [src]="review.avatar" [alt]="review.userName" />
+            } @else {
+              <mat-icon>person</mat-icon>
+            }
+          </div>
+
+          <div class="review-content">
+
+            <div class="review-top">
+              <div>
+                <h3>{{ review.userName }}</h3>
+                <small>{{ review.date | date:'dd/MM/yyyy' }}</small>
+              </div>
+
+              <app-rating-stars
+                [rating]="review.rating"
+                [reviewsCount]="0">
+              </app-rating-stars>
+            </div>
+
+            <h4>{{ review.title }}</h4>
+
+            <p>{{ review.comment }}</p>
+
+          </div>
+
+        </article>
+
+      }
+
+    </div>
+
+  }
+
+</section>

@@ -1,0 +1,31 @@
+<a class="card" [routerLink]="[routeBase, id]">
+
+  <div
+    class="card-image"
+    [style.background-image]="'url(' + image + ')'">
+
+    <span class="badge">
+      {{ category }}
+    </span>
+
+  </div>
+
+  <div class="card-body">
+
+    <h3>{{ title }}</h3>
+
+    <p>{{ subtitle }}</p>
+
+    <div class="meta">
+      <mat-icon>event</mat-icon>
+      <span>{{ date }}</span>
+    </div>
+
+    <div class="meta">
+      <mat-icon>place</mat-icon>
+      <span>{{ location }}</span>
+    </div>
+
+  </div>
+
+</a>

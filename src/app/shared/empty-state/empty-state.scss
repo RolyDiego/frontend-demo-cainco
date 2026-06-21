@@ -1,0 +1,25 @@
+.empty-state {
+  background: white;
+  border: 1px dashed #cbd5e1;
+  border-radius: 22px;
+  padding: 44px 24px;
+  text-align: center;
+}
+
+.empty-state mat-icon {
+  font-size: 46px;
+  width: 46px;
+  height: 46px;
+  color: #4caf50;
+}
+
+.empty-state h3 {
+  margin: 16px 0 8px;
+  color: #1b2b2b;
+  font-size: 24px;
+}
+
+.empty-state p {
+  color: #64748b;
+  margin: 0 0 22px;
+}

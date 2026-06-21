@@ -1,0 +1,96 @@
+<section class="auth-page">
+
+  <div class="auth-card">
+
+    <a routerLink="/" class="brand">
+      Tucapp
+    </a>
+
+    <h1>Crea tu cuenta</h1>
+
+    <p>
+      Personaliza tus planes, guarda favoritos y recibe recomendaciones.
+    </p>
+
+    <form class="auth-form" (ngSubmit)="register()">
+
+      <label>Nombre</label>
+      <input
+        type="text"
+        name="firstName"
+        [(ngModel)]="firstName"
+        placeholder="Tu nombre" />
+
+      <label>Apellido</label>
+      <input
+        type="text"
+        name="lastName"
+        [(ngModel)]="lastName"
+        placeholder="Tu apellido" />
+
+      <label>Correo electrónico</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="tu@email.com" />
+
+      <label>Contraseña</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="********" />
+
+      <label>Confirmar contraseña</label>
+      <input
+        type="password"
+        name="passwordConfirmation"
+        [(ngModel)]="passwordConfirmation"
+        placeholder="********" />
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="loading">
+
+        {{ loading ? 'Creando cuenta...' : 'Crear cuenta' }}
+
+      </button>
+
+    </form>
+
+    <div class="auth-links">
+
+      <a routerLink="/login">
+        Ya tengo cuenta
+      </a>
+
+      <a routerLink="/">
+        Continuar como invitado
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="auth-visual">
+
+    <div>
+      <span>Tu ciudad, a tu ritmo</span>
+
+      <h2>
+        Descubre qué hacer hoy, mañana y el fin de semana.
+      </h2>
+    </div>
+
+  </div>
+
+</section>

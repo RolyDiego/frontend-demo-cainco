@@ -1,0 +1,39 @@
+.not-found {
+  min-height: calc(100vh - 64px);
+  display: grid;
+  place-items: center;
+  padding: 40px 24px;
+  background: #f8fafc;
+}
+
+.card {
+  max-width: 520px;
+  width: 100%;
+  text-align: center;
+  background: white;
+  border: 1px solid #e5e7eb;
+  border-radius: 26px;
+  padding: 48px;
+  box-shadow: 0 18px 42px rgba(15, 23, 42, .08);
+}
+
+.card span {
+  display: inline-block;
+  background: #ff9800;
+  color: white;
+  padding: 8px 16px;
+  border-radius: 999px;
+  font-weight: 800;
+  margin-bottom: 18px;
+}
+
+.card h1 {
+  margin: 0 0 12px;
+  font-size: 38px;
+  color: #1b2b2b;
+}
+
+.card p {
+  color: #64748b;
+  margin-bottom: 26px;
+}

@@ -1,0 +1,64 @@
+<section class="publish-page">
+
+  <div class="publish-card">
+
+    <span class="eyebrow">Publicar evento</span>
+
+    <h1>Comparte una experiencia con la ciudad</h1>
+
+    <p>
+      Registra un evento cultural, gastronómico, turístico o comunitario.
+    </p>
+
+    <form class="form" (ngSubmit)="publish()">
+
+      <label>Nombre del evento</label>
+      <input
+        name="title"
+        [(ngModel)]="title"
+        placeholder="Ej. Festival Cultural Santa Cruz" />
+
+      <label>Categoría</label>
+      <select name="category" [(ngModel)]="category">
+        <option>Cultura</option>
+        <option>Música</option>
+        <option>Gastronomía</option>
+        <option>Familia</option>
+        <option>Deportes</option>
+        <option>Turismo</option>
+      </select>
+
+      <label>Fecha</label>
+      <input
+        type="date"
+        name="date"
+        [(ngModel)]="date" />
+
+      <label>Ubicación</label>
+      <input
+        name="location"
+        [(ngModel)]="location"
+        placeholder="Ej. Campo Ferial, Santa Cruz" />
+
+      <label>Descripción</label>
+      <textarea
+        name="description"
+        [(ngModel)]="description"
+        rows="5"
+        placeholder="Describe el evento...">
+      </textarea>
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit">
+
+        Publicar evento demo
+
+      </button>
+
+    </form>
+
+  </div>
+
+</section>

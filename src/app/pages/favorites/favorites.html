@@ -1,0 +1,49 @@
+<section class="page-hero">
+  <div>
+    <span>Favoritos</span>
+    <h1>Tus planes guardados</h1>
+    <p>Eventos y lugares que quieres visitar después.</p>
+  </div>
+</section>
+
+<section class="section">
+
+  <div class="section-header">
+    <div>
+      <h2>Mis favoritos</h2>
+      <p>Accede rápido a tus experiencias guardadas.</p>
+    </div>
+
+    <a routerLink="/mapa">Ver en mapa</a>
+  </div>
+
+@if (favoriteItems.length === 0) {
+
+  <app-empty-state
+    icon="favorite_border"
+    title="Aún no tienes favoritos"
+    message="Guarda eventos y lugares para verlos rápidamente después."
+    actionLabel="Explorar lugares"
+    actionRoute="/lugares">
+  </app-empty-state>
+
+} @else {
+
+  <div class="grid">
+    @for (item of favoriteItems; track item.title) {
+      <app-experience-card
+        [id]="item.id"
+        [title]="item.title"
+        [subtitle]="item.subtitle"
+        [image]="item.image"
+        [category]="item.category"
+        [date]="item.date"
+        [location]="item.location"
+        [routeBase]="item.routeBase">
+      </app-experience-card>
+    }
+  </div>
+
+}
+
+</section>

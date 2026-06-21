@@ -1,0 +1,80 @@
+<section class="preferences-page">
+
+  <div class="preferences-card">
+
+    <span class="eyebrow">Preferencias</span>
+
+    <h1>Personaliza tu experiencia</h1>
+
+    <p>
+      Tucapp usará estos datos para recomendarte lugares, eventos y rutas.
+    </p>
+
+    <div class="block">
+
+      <h3>Categorías favoritas</h3>
+
+      <div class="chips">
+        @for (category of categories; track category) {
+          <button
+            type="button"
+            [class.active]="isSelected(category)"
+            (click)="toggleCategory(category)">
+            {{ category }}
+          </button>
+        }
+      </div>
+
+    </div>
+
+    <div class="block">
+
+      <h3>Presupuesto</h3>
+
+      <select [(ngModel)]="budget">
+        <option value="bajo">Bajo</option>
+        <option value="medio">Medio</option>
+        <option value="alto">Alto</option>
+      </select>
+
+    </div>
+
+    <div class="block">
+
+      <h3>Distancia máxima</h3>
+
+      <input
+        type="number"
+        [(ngModel)]="distance"
+        min="1"
+        max="30" />
+
+      <small>kilómetros alrededor de tu ubicación</small>
+
+    </div>
+
+    <div class="block">
+
+      <h3>Transporte preferido</h3>
+
+      <select [(ngModel)]="transport">
+        <option value="auto">Auto</option>
+        <option value="taxi">Taxi</option>
+        <option value="caminando">Caminando</option>
+        <option value="bici">Bicicleta</option>
+      </select>
+
+    </div>
+
+    <button
+      mat-raised-button
+      color="primary"
+      (click)="save()">
+
+      Guardar preferencias
+
+    </button>
+
+  </div>
+
+</section>

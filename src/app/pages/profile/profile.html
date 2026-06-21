@@ -1,0 +1,33 @@
+<section class="profile-page">
+
+  <div class="profile-card">
+
+    <img [src]="user.avatar" alt="Usuario" />
+
+    <h1>{{ user.name }}</h1>
+
+    <p>{{ user.email }}</p>
+
+    <div class="info">
+      <mat-icon>call</mat-icon>
+      <span>{{ user.phone }}</span>
+    </div>
+
+    <div class="info">
+      <mat-icon>place</mat-icon>
+      <span>{{ user.city }}</span>
+    </div>
+
+    <div class="actions">
+      <button mat-raised-button color="primary">
+        Editar perfil
+      </button>
+
+      <button mat-stroked-button routerLink="/preferencias">
+        Preferencias
+      </button>
+    </div>
+
+  </div>
+
+</section>

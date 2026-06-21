@@ -1,0 +1,82 @@
+<section class="page-hero">
+
+  <div>
+    <span>Recomendaciones</span>
+
+    <h1>Planes pensados para ti</h1>
+
+    <p>
+      Tucapp te sugiere eventos y lugares según tus gustos, ubicación y preferencias.
+    </p>
+  </div>
+
+</section>
+
+<section class="section">
+
+  <div class="section-header">
+
+    <div>
+      <h2>Recomendado para ti</h2>
+      <p>Experiencias seleccionadas según tu perfil.</p>
+    </div>
+
+    <a routerLink="/preferencias">
+      Ajustar preferencias
+    </a>
+
+  </div>
+
+@if (recommendations.length === 0) {
+
+  <app-empty-state
+    icon="auto_awesome"
+    title="Sin recomendaciones todavía"
+    message="Configura tus preferencias para que Tucapp pueda sugerirte mejores planes."
+    actionLabel="Configurar preferencias"
+    actionRoute="/preferencias">
+  </app-empty-state>
+
+} @else {
+
+  <div class="grid">
+
+    @for (item of recommendations; track item.title) {
+
+      <div class="recommendation-wrapper">
+
+        <div class="reason">
+          <mat-icon>auto_awesome</mat-icon>
+          {{ item.reason }}
+        </div>
+
+        <app-experience-card
+          [id]="item.id"
+          [title]="item.title"
+          [subtitle]="item.subtitle"
+          [image]="item.image"
+          [category]="item.category"
+          [date]="item.date"
+          [location]="item.location"
+          [routeBase]="item.routeBase">
+        </app-experience-card>
+
+        <div class="actions">
+          <button mat-stroked-button>
+            No me interesa
+          </button>
+
+          <button mat-raised-button color="primary">
+            Guardar
+          </button>
+        </div>
+
+      </div>
+
+    }
+
+  </div>
+
+}
+
+</section>

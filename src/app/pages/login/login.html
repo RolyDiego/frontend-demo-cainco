@@ -1,0 +1,75 @@
+<section class="auth-page">
+
+  <div class="auth-card">
+
+    <a routerLink="/" class="brand">
+      Tucapp
+    </a>
+
+    <h1>Bienvenido de nuevo</h1>
+
+    <p>
+      Ingresa para guardar favoritos, recibir recomendaciones y crear rutas.
+    </p>
+
+    <form class="auth-form" (ngSubmit)="login()">
+
+      <label>Correo electrónico</label>
+      <input
+        type="email"
+        name="email"
+        [(ngModel)]="email"
+        placeholder="tu@email.com" />
+
+      <label>Contraseña</label>
+      <input
+        type="password"
+        name="password"
+        [(ngModel)]="password"
+        placeholder="********" />
+
+      @if (errorMessage) {
+        <div class="error-message">
+          {{ errorMessage }}
+        </div>
+      }
+
+      <button
+        mat-raised-button
+        color="primary"
+        type="submit"
+        [disabled]="loading">
+
+        {{ loading ? 'Ingresando...' : 'Iniciar sesión' }}
+
+      </button>
+
+    </form>
+
+    <div class="auth-links">
+
+      <a routerLink="/registro">
+        Crear una cuenta
+      </a>
+
+      <a routerLink="/">
+        Continuar como invitado
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="auth-visual">
+
+    <div>
+      <span>Explora Santa Cruz</span>
+
+      <h2>
+        Eventos, lugares y experiencias en una sola app.
+      </h2>
+    </div>
+
+  </div>
+
+</section>

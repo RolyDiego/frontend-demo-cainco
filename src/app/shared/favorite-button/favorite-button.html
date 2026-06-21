@@ -1,0 +1,13 @@
+<button
+  mat-stroked-button
+  class="favorite-button"
+  [class.active]="isFavorite"
+  (click)="toggleFavorite()">
+
+  <mat-icon>
+    {{ isFavorite ? 'favorite' : 'favorite_border' }}
+  </mat-icon>
+
+  {{ isFavorite ? 'Guardado' : 'Guardar favorito' }}
+
+</button>
